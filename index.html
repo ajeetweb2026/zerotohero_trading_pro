@@ -1,255 +1,309 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZERO TO HERO TRADING PRO</title>
 <style>
+:root{--bg:#080a0f;--panel:#11151e;--panel2:#151b26;--line:#252c39;--text:#e7edf7;--muted:#8793a8;--green:#16d69a;--red:#ff5268;--yellow:#f4c44e;--blue:#4b9cff}
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#eaf1fa;font-family:Arial,sans-serif}
-header{background:#0c1b2d;padding:18px 4%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263950;position:sticky;top:0;z-index:5}
-.logo{font-size:20px;font-weight:bold;color:#20c997}
-.logo small{display:block;font-size:10px;letter-spacing:3px;color:#91a5bd}
-.status{color:#f4bd62;font-size:12px}
-main{max-width:1400px;margin:auto;padding:25px 4%}
-h1{font-size:30px;margin-bottom:5px}
-h1 span{color:#20c997}
-.muted{color:#91a5bd;font-size:13px}
-nav{display:flex;gap:8px;overflow:auto;margin:25px 0;border-bottom:1px solid #263950}
-nav button{background:none;color:#9eb0c8;border:0;padding:13px;cursor:pointer;white-space:nowrap}
-nav button.active{color:#20c997;border-bottom:2px solid #20c997}
-.page{display:none}.page.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
-.card,.panel{background:#0e1e31;border:1px solid #263950;border-radius:12px;padding:18px}
-.card strong{display:block;font-size:24px;margin:10px 0}
-.green{color:#20c997}.red{color:#ff7181}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-label{display:block;color:#a5b6ca;font-size:12px;margin:12px 0}
-input,select{display:block;width:100%;padding:11px;margin-top:6px;background:#071525;border:1px solid #30445d;color:white;border-radius:7px}
-button.action{background:#16b98d;color:#041a16;border:0;border-radius:7px;padding:11px 17px;font-weight:bold;cursor:pointer}
-button.secondary{background:#203750;color:white;border:1px solid #3b5069;border-radius:7px;padding:10px;cursor:pointer}
-button.danger{background:#692c3a;color:white;border:0;border-radius:6px;padding:8px;cursor:pointer}
-.full{width:100%;margin-top:10px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
-.toolbar label{flex:1;min-width:140px}
-.tablebox{overflow:auto;margin-top:15px;border:1px solid #263950;border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:700px;font-size:12px}
-th,td{padding:12px;text-align:right;border-bottom:1px solid #263950;white-space:nowrap}
-th{background:#142840;color:#a9bad0}
-td:first-child,th:first-child{text-align:left}
-.strike{text-align:center!important;font-weight:bold;background:#132840}
-.buy,.sell{padding:5px 8px;border:0;border-radius:4px;color:white;cursor:pointer;margin-left:4px}
-.buy{background:#087c5b}.sell{background:#9a3446}
-.stats div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #263950}
-.notice{background:#142840;padding:13px;border-radius:8px;color:#a9bad0;font-size:12px;line-height:1.7;margin-top:15px}
-footer{padding:25px;text-align:center;color:#8498b1;font-size:12px}
-@media(max-width:700px){.cards,.grid{grid-template-columns:1fr}header{padding:15px}.status{font-size:10px}main{padding:20px 12px}h1{font-size:25px}}
+body{margin:0;background:var(--bg);color:var(--text);font:13px Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.top{height:58px;background:#0b0e14;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 18px;position:sticky;top:0;z-index:10}
+.logo{font-size:19px;font-weight:900;color:var(--yellow);white-space:nowrap}
+.logo span{color:#fff}
+.topnav{display:flex;gap:5px;overflow:auto}
+.topnav button,.topright button{background:transparent;border:1px solid transparent;color:var(--muted);padding:9px 12px;border-radius:7px;white-space:nowrap}
+.topnav button.active,.topnav button:hover{background:#302817;color:var(--yellow);border-color:#675329}
+.topright{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--muted);white-space:nowrap}
+.layout{display:flex;min-height:calc(100vh - 58px)}
+.sidebar{width:205px;flex-shrink:0;background:#0b0e14;border-right:1px solid var(--line);padding:12px 9px;overflow-y:auto;height:calc(100vh - 58px);position:sticky;top:58px}
+.group{font-size:10px;color:#657187;font-weight:bold;letter-spacing:1px;padding:14px 9px 6px}
+.nav{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:1px solid transparent;color:#aab4c5;text-align:left;padding:9px 10px;border-radius:7px;margin:2px 0}
+.nav:hover{background:#171d28;color:white}
+.nav.active{background:#292719;border-color:#5d512b;color:var(--yellow)}
+.nav .ico{width:17px;text-align:center}
+.main{padding:18px;min-width:0;flex:1;max-width:1800px;margin:auto}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+h1{font-size:19px;margin:0 0 5px}
+.sub{color:var(--muted);font-size:11px}
+.btn{border:1px solid var(--line);background:#171d28;color:var(--text);padding:9px 13px;border-radius:7px}
+.btn:hover{border-color:var(--yellow)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#06140f;font-weight:bold}
+.btn.danger{background:#3b1822;color:#ff8493;border-color:#74303e}
+.btn.yellow{background:var(--yellow);color:#171204;border-color:var(--yellow);font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.card{padding:14px}
+.card .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.card .value{font-size:21px;font-weight:bold;margin:9px 0 5px}
+.green{color:var(--green)}.red{color:var(--red)}.yellowtext{color:var(--yellow)}.muted{color:var(--muted)}
+.notice{border:1px solid #68522c;background:#211c13;color:#d7bd83;padding:11px;border-radius:7px;margin:12px 0;font-size:11px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.panel{padding:13px;margin-bottom:12px;min-width:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.panelhead h3{font-size:13px;margin:0}
+.tabs{display:flex;gap:5px;flex-wrap:wrap}
+.tab{background:#0c1017;border:1px solid var(--line);color:var(--muted);padding:7px 10px;border-radius:6px}
+.tab.active{color:var(--yellow);border-color:#75602b;background:#2a2518}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{font-size:10px;color:var(--muted);font-weight:normal;text-align:right;background:#0d1118;padding:10px 8px}
+td{padding:10px 8px;border-bottom:1px solid #202633;text-align:right;font-size:11px}
+th:first-child,td:first-child{text-align:left}
+tr:hover td{background:#171e29}
+.buy{background:#12392e;color:var(--green);border:1px solid #1d664f;padding:5px 9px;border-radius:5px}
+.sell{background:#3b1a24;color:#ff7d8c;border:1px solid #74303e;padding:5px 9px;border-radius:5px}
+input,select{background:#0b1018;border:1px solid #30394a;color:white;padding:10px;border-radius:6px;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--yellow)}
+.field{margin:11px 0}
+.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}
+.orderbox{position:sticky;top:75px}
+.orderbox .btn{width:100%;margin-top:7px}
+.twobtn{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.statrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.chart{height:240px;background:linear-gradient(180deg,#10231e,#10151e);border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden;padding:10px}
+.chart svg{width:100%;height:100%}
+.pagegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:9px;cursor:pointer}
+.tile:hover{border-color:var(--yellow);transform:translateY(-1px)}
+.tile strong{display:block;margin-bottom:8px}
+.tile small{color:var(--muted)}
+.footer{color:#647087;text-align:center;padding:20px;font-size:10px}
+.mobilemenu{display:none}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.orderbox{position:static}}
+@media(max-width:700px){.top{padding:0 9px}.logo{font-size:15px}.topright{display:none}.sidebar{width:58px;padding:8px 5px}.sidebar .group,.nav .navtext{display:none}.nav{justify-content:center;padding:12px 5px}.nav .ico{font-size:17px}.main{padding:10px}.pagegrid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.card .value{font-size:17px}.topnav button{padding:8px;font-size:10px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">ZERO TO HERO <small>TRADING PRO</small></div>
- <div class="status">● PAPER TRADING MODE</div>
+<header class="top">
+ <div class="logo">◉ ZERO<span> TO HERO</span></div>
+ <nav class="topnav">
+  <button onclick="topPage('Equity',this)">▤ EQUITY</button>
+  <button class="active" onclick="topPage('Options Dashboard',this)">▣ OPTIONS</button>
+  <button onclick="topPage('Mutual Fund',this)">▥ MUTUAL FUND</button>
+  <button onclick="topPage('Crypto',this)">₿ CRYPTO</button>
+  <button onclick="topPage('AI Tools',this)">✧ AI</button>
+ </nav>
+ <div class="topright"><span id="clock">Market closed</span><span>● Demo</span><button onclick="resetAll()">↻ Reset</button></div>
 </header>
-
-<main>
-<h1>Trading <span>Dashboard</span></h1>
-<p class="muted">Your personal options trading terminal</p>
-
-<div class="cards">
- <div class="card">Virtual Balance<strong id="balance">₹5,00,000</strong><small class="muted">Demo capital</small></div>
- <div class="card">Open Positions<strong id="openCount">0</strong><small class="muted">Active paper positions</small></div>
- <div class="card">Realised P&amp;L<strong id="realised">₹0.00</strong><small class="muted">Closed trades</small></div>
+<div class="layout">
+<aside class="sidebar">
+ <div class="group">DASHBOARD</div>
+ <button class="nav" onclick="go('Live Dashboard',this)"><span class="ico">⌂</span><span class="navtext">Live Dashboard</span></button>
+ <button class="nav" onclick="go('Options Dashboard',this)"><span class="ico">▦</span><span class="navtext">Options Dashboard</span></button>
+ <div class="group">CHAIN</div>
+ <button class="nav" onclick="go('Option Chain',this)"><span class="ico">▤</span><span class="navtext">Option Chain</span></button>
+ <button class="nav" onclick="go('Chart',this)"><span class="ico">⌁</span><span class="navtext">Chart</span></button>
+ <button class="nav" onclick="go('Open Interest',this)"><span class="ico">▥</span><span class="navtext">Open Interest</span></button>
+ <button class="nav" onclick="go('Strike Scanner',this)"><span class="ico">⌕</span><span class="navtext">Strike Scanner</span></button>
+ <button class="nav" onclick="go('Max Pain',this)"><span class="ico">◎</span><span class="navtext">Max Pain</span></button>
+ <button class="nav" onclick="go('Option Greeks',this)"><span class="ico">Δ</span><span class="navtext">Option Greeks</span></button>
+ <button class="nav" onclick="go('IV Chart',this)"><span class="ico">⌁</span><span class="navtext">IV Chart</span></button>
+ <button class="nav" onclick="go('FII / DII',this)"><span class="ico">♧</span><span class="navtext">FII / DII</span></button>
+ <div class="group">SCANNER</div>
+ <button class="nav" onclick="go('Futures OI',this)"><span class="ico">◈</span><span class="navtext">Futures OI</span></button>
+ <div class="group">TRADE</div>
+ <button class="nav" onclick="go('Strategy Builder',this)"><span class="ico">⚙</span><span class="navtext">Strategy Builder</span></button>
+ <button class="nav" onclick="go('Paper Simulator',this)"><span class="ico">▣</span><span class="navtext">Paper Simulator</span></button>
+ <div class="group">ELSEWHERE</div>
+ <button class="nav" onclick="go('Alerts',this)"><span class="ico">♧</span><span class="navtext">Alerts</span></button>
+ <button class="nav" onclick="go('Backtest',this)"><span class="ico">◷</span><span class="navtext">Backtest</span></button>
+ <button class="nav" onclick="go('Portfolio',this)"><span class="ico">▣</span><span class="navtext">Portfolio</span></button>
+ <button class="nav" onclick="go('Reports',this)"><span class="ico">▤</span><span class="navtext">Reports</span></button>
+ <div class="group">ACCOUNT</div>
+ <button class="nav" onclick="go('Settings',this)"><span class="ico">⚙</span><span class="navtext">Settings</span></button>
+</aside>
+<main class="main" id="main"></main>
 </div>
-
-<nav>
- <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
- <button onclick="showPage('options',this)">Option Chain</button>
- <button onclick="showPage('orders',this)">Order Book</button>
- <button onclick="showPage('positions',this)">Positions</button>
- <button onclick="showPage('history',this)">Trade History</button>
- <button onclick="showPage('settings',this)">Settings</button>
-</nav>
-
-<section id="dashboard" class="page active">
- <h2>Market Watch</h2>
- <div class="cards" id="marketCards"></div>
- <div class="grid">
-  <div class="panel">
-   <h3>Quick Paper Trade</h3>
-   <label>Index<select id="quickIndex" onchange="setStrike()">
-    <option>NIFTY 50</option><option>BANK NIFTY</option><option>SENSEX</option>
-   </select></label>
-   <label>Option Type<select id="quickType"><option>CE</option><option>PE</option></select></label>
-   <label>Strike Price<input id="quickStrike" type="number" value="26000"></label>
-   <label>Premium ₹<input id="quickPrice" type="number" value="120"></label>
-   <label>Lots<input id="quickLots" type="number" min="1" value="1"></label>
-   <button class="action full" onclick="quickBuy()">BUY PAPER ORDER</button>
-  </div>
-  <div class="panel stats">
-   <h3>Account Summary</h3>
-   <div><span>Total Orders</span><b id="orderCount">0</b></div>
-   <div><span>Unrealised P&amp;L</span><b id="unrealised">₹0</b></div>
-   <div><span>Available Balance</span><b id="available">₹5,00,000</b></div>
-   <div><span>Trading Mode</span><b class="green">PAPER</b></div>
-  </div>
- </div>
-</section>
-
-<section id="options" class="page">
- <h2>Options Chain</h2>
- <p class="muted">NIFTY 50 · BANK NIFTY · SENSEX</p>
- <div class="toolbar">
-  <label>Index<select id="index" onchange="renderChain()">
-   <option>NIFTY 50</option><option>BANK NIFTY</option><option>SENSEX</option>
-  </select></label>
-  <label>Expiry<select id="expiry">
-   <option>29 JAN 2027</option><option>05 FEB 2027</option><option>26 FEB 2027</option>
-  </select></label>
-  <label>Strike Range<select id="range" onchange="renderChain()">
-   <option value="10">ATM ± 10</option><option value="20" selected>ATM ± 20</option><option value="30">ATM ± 30</option>
-  </select></label>
- </div>
- <p id="chainInfo" class="muted"></p>
- <div class="tablebox">
- <table>
-  <thead><tr><th colspan="4" style="text-align:center;color:#20c997">CALL OPTIONS CE</th><th>STRIKE</th><th colspan="4" style="text-align:center;color:#ff8292">PUT OPTIONS PE</th></tr>
-  <tr><th>OI</th><th>CHG OI</th><th>VOLUME</th><th>PREMIUM</th><th>PRICE</th><th>PREMIUM</th><th>VOLUME</th><th>CHG OI</th><th>OI</th></tr></thead>
-  <tbody id="chainBody"></tbody>
- </table>
- </div>
- <p class="notice">ये option prices, OI, volume और expiry sample/demo data हैं। ये live NSE/BSE data नहीं हैं।</p>
-</section>
-
-<section id="orders" class="page">
- <h2>Order Book</h2>
- <div class="tablebox"><table>
- <thead><tr><th>Time</th><th>Instrument</th><th>Side</th><th>Qty</th><th>Price</th><th>Status</th></tr></thead>
- <tbody id="ordersBody"></tbody>
- </table></div>
-</section>
-
-<section id="positions" class="page">
- <h2>Open Positions</h2>
- <div class="tablebox"><table>
- <thead><tr><th>Instrument</th><th>Qty</th><th>Average</th><th>Demo LTP</th><th>P&amp;L</th><th>Exit</th></tr></thead>
- <tbody id="positionsBody"></tbody>
- </table></div>
- <button class="danger" onclick="closeAll()">CLOSE ALL POSITIONS</button>
-</section>
-
-<section id="history" class="page">
- <h2>Trade History</h2>
- <div class="tablebox"><table>
- <thead><tr><th>Time</th><th>Instrument</th><th>Qty</th><th>Entry</th><th>Exit</th><th>P&amp;L</th></tr></thead>
- <tbody id="historyBody"></tbody>
- </table></div>
-</section>
-
-<section id="settings" class="page">
- <h2>Settings & Risk Management</h2>
- <div class="panel">
-  <label>Virtual Starting Capital ₹<input id="capital" type="number" value="500000"></label>
-  <button class="action" onclick="resetCapital()">Reset Virtual Capital</button>
-  <button class="secondary" onclick="resetAll()">Reset All Demo Data</button>
-  <p class="notice">यह GitHub Pages पर चलने वाला personal paper-trading simulator है। इसमें अभी Groww API, broker login, live market data या real order execution नहीं है। Real trading के लिए secure backend और authorised broker API जरूरी है। GitHub पर API keys या passwords कभी न डालें।</p>
- </div>
-</section>
-</main>
-<footer>ZERO TO HERO TRADING PRO · PERSONAL PAPER TRADING SIMULATOR</footer>
-
 <script>
-const bases={"NIFTY 50":26000,"BANK NIFTY":59000,"SENSEX":85000};
-const lots={"NIFTY 50":65,"BANK NIFTY":30,"SENSEX":20};
-let data=JSON.parse(localStorage.getItem("zthdata")||"null")||{
- balance:500000,orders:[],positions:[],history:[]
-};
-const money=n=>"₹"+Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-const save=()=>{localStorage.setItem("zthdata",JSON.stringify(data));renderAll()};
-function showPage(id,btn){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");btn.classList.add("active");
- if(id==="options")renderChain();
+const $=id=>document.getElementById(id);
+let page='Paper Simulator',symbol='NIFTY',side='BUY',selected=null;
+let funds=Number(localStorage.funds||1000000);
+let orders=JSON.parse(localStorage.orders||'[]');
+let positions=JSON.parse(localStorage.positions||'[]');
+let history=JSON.parse(localStorage.history||'[]');
+let lotSizes={NIFTY:65,BANKNIFTY:30,SENSEX:20,FINNIFTY:60,MIDCPNIFTY:120};
+let indices={NIFTY:24580,BANKNIFTY:52300,SENSEX:80500,FINNIFTY:23800,MIDCPNIFTY:12800};
+const money=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+function save(){localStorage.funds=funds;localStorage.orders=JSON.stringify(orders);localStorage.positions=JSON.stringify(positions);localStorage.history=JSON.stringify(history)}
+function topPage(p,el){document.querySelectorAll('.topnav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');go(p)}
+function go(p,el){
+ page=p;
+ document.querySelectorAll('.sidebar .nav').forEach(b=>b.classList.remove('active'));
+ if(el)el.classList.add('active');
+ else document.querySelectorAll('.sidebar .nav').forEach(b=>{if(b.innerText.trim()===p)b.classList.add('active')});
+ render();
 }
-function setStrike(){document.getElementById("quickStrike").value=bases[document.getElementById("quickIndex").value]}
-function premium(index,strike,type){
- let diff=Math.abs(bases[index]-strike);
- let intrinsic=type==="CE"?Math.max(0,bases[index]-strike):Math.max(0,strike-bases[index]);
- return Math.max(8,Math.round(intrinsic+Math.max(18,190-diff*.17)));
+function header(title,desc='Market tools and analytics'){
+ return `<div class="pagehead"><div><h1>${title}</h1><div class="sub">${desc}</div></div><div><button class="btn" onclick="render()">↻ Refresh</button></div></div>`;
 }
-function addOrder(index,strike,type,price,lots=1){
- let qty=lots*lots[index];
-}
-function placeBuy(index,strike,type,price,lotCount){
- let qty=lotCount*lots[index],cost=qty*price;
- if(cost>data.balance){alert("Virtual balance कम है");return}
- let name=index+" "+strike+" "+type;
- data.balance-=cost;
- let p=data.positions.find(x=>x.name===name);
- if(p){let total=p.qty+qty;p.entry=(p.entry*p.qty+price*qty)/total;p.qty=total}
- else data.positions.push({name,index,strike,type,qty,entry:price,seed:Math.random()*10});
- data.orders.unshift({time:new Date().toLocaleString("en-IN"),name,side:"BUY",qty,price,status:"FILLED - SIMULATED"});
- save();
-}
-function quickBuy(){
- let index=document.getElementById("quickIndex").value;
- let strike=Number(document.getElementById("quickStrike").value);
- let price=Number(document.getElementById("quickPrice").value);
- let count=Math.max(1,Number(document.getElementById("quickLots").value));
- if(!strike||!price||price<=0)return alert("Strike और Premium सही भरें");
- placeBuy(index,strike,document.getElementById("quickType").value,price,count);
-}
-function renderChain(){
- let index=document.getElementById("index").value;
- let step=index==="NIFTY 50"?50:100,atm=Math.round(bases[index]/step)*step;
- let range=Number(document.getElementById("range").value),rows="";
- document.getElementById("chainInfo").textContent=index+" | Indicative Index: "+atm+" | Lot Size: "+lots[index];
- for(let k=-range;k<=range;k++){
-  let strike=atm+k*step,ce=premium(index,strike,"CE"),pe=premium(index,strike,"PE");
-  let oi=10000+Math.abs(k)*1200+Math.floor(Math.random()*2000);
-  rows+=`<tr><td>${oi}</td><td>${Math.floor(oi*.08)}</td><td>${Math.floor(oi*.2)}</td>
-  <td>${money(ce)} <button class="buy" onclick="placeBuy('${index}',${strike},'CE',${ce},1)">BUY</button></td>
-  <td class="strike">${strike}</td>
-  <td>${money(pe)} <button class="buy" onclick="placeBuy('${index}',${strike},'PE',${pe},1)">BUY</button></td>
-  <td>${Math.floor(oi*.18)}</td><td>${Math.floor(oi*.07)}</td><td>${oi+500}</td></tr>`;
+function cards(items){return `<div class="cards">${items.map(x=>`<div class="card"><div class="label">${x[0]}</div><div class="value ${x[2]||''}">${x[1]}</div><div class="sub">${x[3]||''}</div></div>`).join('')}</div>`}
+function panel(title,body,extra=''){return `<section class="panel"><div class="panelhead"><h3>${title}</h3>${extra}</div>${body}</section>`}
+function table(headers,rows){return `<div style="overflow:auto"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||''}</tbody></table></div>`}
+function optionRows(){
+ let atm=Math.round(indices[symbol]/50)*50;
+ let rows='';
+ for(let i=-10;i<=10;i++){
+  let strike=atm+i*50;
+  let distance=Math.abs(i);
+  let call=Math.max(2,(indices[symbol]-strike)*.45+120+Math.random()*8);
+  let put=Math.max(2,(strike-indices[symbol])*.45+120+Math.random()*8);
+  let cechg=(Math.random()*8-4).toFixed(2),pechg=(Math.random()*8-4).toFixed(2);
+  rows+=`<tr><td class="${Number(cechg)>=0?'green':'red'}">${cechg}%</td><td>${call.toFixed(2)}</td><td><button class="buy" onclick="pick('${symbol}',${strike},'CE',${call.toFixed(2)})">CE</button></td><td><b>${strike}</b></td><td><button class="sell" onclick="pick('${symbol}',${strike},'PE',${put.toFixed(2)})">PE</button></td><td>${put.toFixed(2)}</td><td class="${Number(pechg)>=0?'green':'red'}">${pechg}%</td></tr>`;
  }
- document.getElementById("chainBody").innerHTML=rows;
+ return rows;
 }
-function demoLtp(p){return Math.max(.05,p.entry*(1+Math.sin(Date.now()/90000+p.seed)*.035))}
-function exitPosition(name){
- let p=data.positions.find(x=>x.name===name);if(!p)return;
- let price=demoLtp(p),pnl=(price-p.entry)*p.qty;
- data.balance+=price*p.qty;
- data.history.unshift({time:new Date().toLocaleString("en-IN"),name:p.name,qty:p.qty,entry:p.entry,exit:price,pnl});
- data.orders.unshift({time:new Date().toLocaleString("en-IN"),name,side:"SELL",qty:p.qty,price,status:"FILLED - SIMULATED"});
- data.positions=data.positions.filter(x=>x!==p);save();
+function symbolTabs(){return `<div class="tabs">${Object.keys(indices).map(s=>`<button class="tab ${s===symbol?'active':''}" onclick="symbol='${s}';selected=null;render()">${s}</button>`).join('')}</div>`}
+function orderBox(){
+ return `<section class="panel orderbox"><div class="panelhead"><h3>PLACE ORDER (PAPER)</h3><span class="sub">Demo</span></div>
+ <div class="twobtn"><button class="btn ${side==='BUY'?'primary':''}" onclick="side='BUY';render()">BUY</button><button class="btn ${side==='SELL'?'danger':''}" onclick="side='SELL';render()">SELL</button></div>
+ <div class="field"><label>SELECTED CONTRACT</label><input id="contract" readonly value="${selected?selected.symbol+' '+selected.strike+' '+selected.type:'Pick a CE or PE from chain'}"></div>
+ <div class="field"><label>LOTS</label><input id="lots" type="number" min="1" value="1"></div>
+ <div class="sub">Lot size: ${lotSizes[symbol]} qty</div>
+ <div class="field"><label>PRODUCT</label><select id="product"><option>MIS</option><option>NRML</option><option>CNC</option></select></div>
+ <div class="field"><label>ORDER TYPE</label><select id="otype"><option>MARKET</option><option>LIMIT</option></select></div>
+ <div class="field"><label>PRICE (LIMIT)</label><input id="price" type="number" value="${selected?selected.price:100}"></div>
+ <button class="btn primary" onclick="placeOrder()" ${selected?'':'disabled'}>PLACE ${side} ORDER</button>
+ <div class="sub" style="margin-top:10px">Paper trading only. No real order is sent.</div></section>`;
 }
-function closeAll(){if(confirm("सभी demo positions बंद करें?"))[...data.positions].forEach(p=>exitPosition(p.name))}
-function resetCapital(){let n=Number(document.getElementById("capital").value);if(n<1000)return alert("कम से कम ₹1000");data.balance=n;save()}
-function resetAll(){if(confirm("सभी demo records हटाएँ?")){localStorage.removeItem("zthdata");location.reload()}}
-function renderAll(){
- document.getElementById("balance").textContent=money(data.balance);
- document.getElementById("available").textContent=money(data.balance);
- document.getElementById("openCount").textContent=data.positions.length;
- document.getElementById("orderCount").textContent=data.orders.length;
- let realised=data.history.reduce((s,x)=>s+x.pnl,0);
- document.getElementById("realised").textContent=money(realised);
- document.getElementById("ordersBody").innerHTML=data.orders.length?data.orders.map(o=>`<tr><td>${o.time}</td><td>${o.name}</td><td>${o.side}</td><td>${o.qty}</td><td>${money(o.price)}</td><td>${o.status}</td></tr>`).join(""):'<tr><td colspan="6">No orders yet</td></tr>';
- let unreal=0;
- document.getElementById("positionsBody").innerHTML=data.positions.length?data.positions.map(p=>{
- let ltp=demoLtp(p),pnl=(ltp-p.entry)*p.qty;unreal+=pnl;
- return `<tr><td>${p.name}</td><td>${p.qty}</td><td>${money(p.entry)}</td><td>${money(ltp)}</td><td class="${pnl>=0?'green':'red'}">${money(pnl)}</td><td><button class="sell" onclick="exitPosition('${p.name}')">EXIT</button></td></tr>`;
- }).join(""):'<tr><td colspan="6">No open positions</td></tr>';
- document.getElementById("unrealised").textContent=money(unreal);
- document.getElementById("historyBody").innerHTML=data.history.length?data.history.map(h=>`<tr><td>${h.time}</td><td>${h.name}</td><td>${h.qty}</td><td>${money(h.entry)}</td><td>${money(h.exit)}</td><td class="${h.pnl>=0?'green':'red'}">${money(h.pnl)}</td></tr>`).join(""):'<tr><td colspan="6">No closed trades</td></tr>';
+function pick(sym,strike,type,price){symbol=sym;selected={symbol:sym,strike,type,price};page='Paper Simulator';render()}
+function placeOrder(){
+ if(!selected)return alert('Please select a strike first.');
+ let qty=Math.max(1,Number($('lots').value)||1)*lotSizes[symbol];
+ let price=Number($('price').value)||selected.price;
+ let cost=qty*price;
+ if(side==='BUY'&&cost>funds)return alert('Insufficient virtual funds.');
+ let o={id:Date.now(),symbol:selected.symbol,strike:selected.strike,type:selected.type,side,qty,price,product:$('product').value,status:'COMPLETE',time:new Date().toLocaleString()};
+ if(side==='BUY'){funds-=cost;positions.push({...o,avg:price,ltp:price})}
+ else{
+  let idx=positions.findIndex(p=>p.symbol===o.symbol&&p.strike===o.strike&&p.type===o.type);
+  if(idx<0)return alert('No matching paper position to sell.');
+  let p=positions[idx];let close=Math.min(qty,p.qty);funds+=close*price;
+  history.push({...p,exitPrice:price,pnl:(price-p.avg)*close,exitTime:new Date().toLocaleString()});
+  p.qty-=close;if(p.qty<=0)positions.splice(idx,1);
+ }
+ orders.unshift(o);save();selected=null;render();alert('Paper order completed.');
 }
-function renderMarket(){
- document.getElementById("marketCards").innerHTML=Object.entries(bases).map(([name,value],i)=>`<div class="card">${name}<strong>${(value+i*10).toLocaleString("en-IN")}</strong><span class="green">+${(0.22+i*.11).toFixed(2)}% · Demo</span></div>`).join("");
+function closePosition(i){
+ let p=positions[i],exit=mockLtp(p);
+ funds+=p.qty*exit;history.unshift({...p,exitPrice:exit,pnl:(exit-p.avg)*p.qty,exitTime:new Date().toLocaleString()});
+ positions.splice(i,1);save();render();
 }
-renderMarket();renderChain();renderAll();
-setInterval(renderAll,5000);
+function mockLtp(p){return +(p.avg*(1+(Math.random()-.48)*.08)).toFixed(2)}
+function positionsTable(){
+ if(!positions.length)return `<div class="empty">No open positions. Pick a strike above and place an order.</div>`;
+ return table(['Symbol','Side','Qty','Avg','LTP','P&L','Product','Action'],positions.map((p,i)=>{let l=mockLtp(p),pl=(l-p.avg)*p.qty;return `<tr><td>${p.symbol} ${p.strike} ${p.type}</td><td>${p.side}</td><td>${p.qty}</td><td>${p.avg}</td><td>${l}</td><td class="${pl>=0?'green':'red'}">${money(pl)}</td><td>${p.product}</td><td><button class="sell" onclick="closePosition(${i})">EXIT</button></td></tr>`}).join(''));
+}
+function simulator(){
+ return `${header('Paper Trade Simulator','Your own book. Simulated prices, no real money.')}
+ ${cards([['AVAILABLE FUNDS',money(funds),'green','Virtual capital'],['TOTAL P&L',money(history.reduce((a,x)=>a+(x.pnl||0),0)), '','Closed trades'],["TODAY'S P&L",money(0),'','Demo calculation'],['MARGIN USED',money(0),'','No live margin'],['CHARGES PAID',money(0),'','Not calculated']])}
+ <div class="notice">⚠ Demo mode: Prices, option premiums and market figures are simulated. Orders are not sent to NSE or any broker.</div>
+ <div class="grid2"><div>
+ ${panel('OPTION CHAIN',`${symbolTabs()}<div style="margin-top:10px">${table(['Chg %','Call LTP','Buy / Sell','Strike','Buy / Sell','Put LTP','Chg %'],optionRows())}</div>`)}
+ </div>${orderBox()}</div>
+ ${panel('POSITIONS',positionsTable(),`<span class="sub">${positions.length} open</span>`)}
+ ${panel('ORDERS',orders.length?table(['Time','Contract','Side','Qty','Price','Status'],orders.slice(0,30).map(o=>`<tr><td>${o.time}</td><td>${o.symbol} ${o.strike} ${o.type}</td><td>${o.side}</td><td>${o.qty}</td><td>${o.price}</td><td class="green">${o.status}</td></tr>`).join('')):'<div class="empty">No orders yet</div>')}
+ ${panel('TRADEBOOK',history.length?table(['Exit Time','Contract','Qty','Entry','Exit','P&L'],history.map(h=>`<tr><td>${h.exitTime}</td><td>${h.symbol} ${h.strike} ${h.type}</td><td>${h.qty}</td><td>${h.avg}</td><td>${h.exitPrice}</td><td class="${h.pnl>=0?'green':'red'}">${money(h.pnl)}</td></tr>`).join('')):'<div class="empty">No closed trades</div>')}`;
+}
+function dashboard(){
+ return `${header(page,'Market overview and trading workspace')}
+ ${cards(Object.entries(indices).slice(0,4).map(([s,v])=>[s,v.toLocaleString('en-IN'),Math.random()>.5?'green':'red','Illustrative index value']))}
+ <div class="notice">Market data shown here is illustrative only. Connect an authorised market data provider for live prices.</div>
+ <div class="pagegrid">
+ ${['Option Chain','Chart','Open Interest','Strike Scanner','Max Pain','Option Greeks','IV Chart','FII / DII','Futures OI','Paper Simulator','Strategy Builder','Portfolio'].map((p,i)=>`<div class="tile" onclick="go('${p}')"><strong>${['▤','⌁','▥','⌕','◎','Δ','⌁','♧','◈','▣','⚙','▣'][i]} ${p}</strong><small>Open ${p} workspace →</small></div>`).join('')}
+ </div>
+ ${panel('Market Watch',table(['Index','Value','Change','Status'],Object.entries(indices).map(([s,v])=>`<tr><td>${s}</td><td>${v.toLocaleString('en-IN')}</td><td class="green">+0.00%</td><td class="yellowtext">DEMO</td></tr>`).join('')))}
+ `;
+}
+function chartPage(){
+ return `${header('Chart','Illustrative price chart workspace')}
+ ${symbolTabs()}
+ ${panel(symbol+' • PRICE CHART',`<div class="chart"><svg viewBox="0 0 900 220" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16d69a" stop-opacity=".35"/><stop offset="1" stop-color="#16d69a" stop-opacity="0"/></linearGradient></defs><path d="M0 160 L40 140 80 155 120 100 160 125 200 90 240 110 280 75 320 95 360 60 400 80 440 55 480 88 520 48 560 70 600 40 640 80 680 60 720 90 760 45 800 60 850 25 900 40 L900 220 L0 220Z" fill="url(#g)"/><polyline points="0,160 40,140 80,155 120,100 160,125 200,90 240,110 280,75 320,95 360,60 400,80 440,55 480,88 520,48 560,70 600,40 640,80 680,60 720,90 760,45 800,60 850,25 900,40" fill="none" stroke="#16d69a" stroke-width="3"/></svg></div><div class="sub">Sample illustration — not live exchange candles.</div>`)}
+ ${panel('Chart Controls',`<div class="pagegrid"><div class="field"><label>TIMEFRAME</label><select><option>1 minute</option><option>5 minutes</option><option>15 minutes</option><option>1 hour</option><option>1 day</option></select></div><div class="field"><label>CHART TYPE</label><select><option>Candlestick</option><option>Line</option><option>Area</option></select></div><div class="field"><label>INDICATORS</label><select><option>EMA 9 / EMA 21</option><option>RSI</option><option>VWAP</option><option>MACD</option></select></div></div>`)}
+ `;
+}
+function analyticsPage(){
+ let data={
+ 'Open Interest':['Strike','Call OI','Put OI','PCR'], 'Strike Scanner':['Strike','Call LTP','Put LTP','Signal'],
+ 'Max Pain':['Expiry','Max Pain','Spot','Distance'],'Option Greeks':['Option','Delta','Gamma','Theta'],
+ 'IV Chart':['Strike','Call IV','Put IV','IV Rank'],'FII / DII':['Category','Buy Value','Sell Value','Net'],
+ 'Futures OI':['Contract','Open Interest','Change','Signal']
+ };
+ let headers=data[page]||['Name','Value','Change','Status'];
+ let rows=Array.from({length:12},(_,i)=>`<tr>${headers.map((h,j)=>`<td>${j===0?`${symbol} ${24500+i*50}`:j===headers.length-1?'<span class="yellowtext">DEMO</span>':(Math.random()*10000).toFixed(2)}</td>`).join('')}</tr>`).join('');
+ return `${header(page,'Market analysis workspace')}
+ ${symbolTabs()}
+ ${cards([['SELECTED INDEX',symbol,'yellowtext','Demo symbol'],['SPOT PRICE',indices[symbol].toLocaleString('en-IN'],'','Illustrative'],['EXPIRY','Weekly','','Example expiry']])}
+ ${panel(page+' ANALYSIS',table(headers,rows))}
+ ${panel('TOOLS',`<div class="pagegrid"><div class="field"><label>EXPIRY</label><select><option>Current weekly</option><option>Next weekly</option><option>Monthly</option></select></div><div class="field"><label>STRIKE RANGE</label><select><option>ATM ± 10</option><option>ATM ± 20</option><option>ATM ± 30</option></select></div><div class="field"><label>UNDERLYING</label><select onchange="symbol=this.value;render()">${Object.keys(indices).map(s=>`<option ${s===symbol?'selected':''}>${s}</option>`).join('')}</select></div></div>`)}
+ `;
+}
+function portfolio(){
+ return `${header('Portfolio','Your paper account overview')}
+ ${cards([['VIRTUAL FUNDS',money(funds),'green','Starting capital ₹10,00,000'],['OPEN POSITIONS',positions.length,'','Paper positions'],['ORDERS',orders.length,'','All order records'],['CLOSED TRADES',history.length,'','Tradebook']])}
+ ${panel('OPEN POSITIONS',positionsTable())}
+ ${panel('ACCOUNT ACTIVITY',orders.length?table(['Date','Contract','Side','Quantity','Price'],orders.map(o=>`<tr><td>${o.time}</td><td>${o.symbol} ${o.strike} ${o.type}</td><td>${o.side}</td><td>${o.qty}</td><td>${o.price}</td></tr>`).join('')):'<div class="empty">No activity yet</div>')}`;
+}
+function reports(){
+ return `${header('Reports','Paper trading performance reports')}
+ ${cards([['TOTAL ORDERS',orders.length,'','All time'],['CLOSED TRADES',history.length,'','All time'],['WINNING TRADES',history.filter(x=>x.pnl>0).length,'green','Closed trades'],['LOSING TRADES',history.filter(x=>x.pnl<0).length,'red','Closed trades']])}
+ ${panel('PROFIT & LOSS',history.length?table(['Contract','Entry','Exit','Qty','P&L'],history.map(h=>`<tr><td>${h.symbol} ${h.strike} ${h.type}</td><td>${h.avg}</td><td>${h.exitPrice}</td><td>${h.qty}</td><td class="${h.pnl>=0?'green':'red'}">${money(h.pnl)}</td></tr>`).join('')):'<div class="empty">No closed trades to report.</div>')}
+ <button class="btn" onclick="downloadCSV()">↓ Download CSV</button>`;
+}
+function strategy(){
+ return `${header('Strategy Builder','Create and save a paper strategy')}
+ ${panel('NEW STRATEGY',`<div class="pagegrid"><div class="field"><label>STRATEGY NAME</label><input id="stratname" placeholder="My NIFTY strategy"></div><div class="field"><label>UNDERLYING</label><select id="stratsym">${Object.keys(indices).map(s=>`<option>${s}</option>`)}</select></div><div class="field"><label>TIMEFRAME</label><select><option>5 minute</option><option>15 minute</option><option>1 minute</option></select></div></div>
+ <div class="pagegrid"><div class="field"><label>ENTRY INDICATOR</label><select><option>EMA Crossover</option><option>RSI</option><option>VWAP</option></select></div><div class="field"><label>ENTRY CONDITION</label><select><option>Cross Above</option><option>Cross Below</option></select></div><div class="field"><label>STOP LOSS %</label><input id="sl" type="number" value="20"></div></div>
+ <button class="btn primary" onclick="saveStrategy()">SAVE PAPER STRATEGY</button><div id="strategymsg" class="sub"></div>`)}
+ ${panel('SAVED STRATEGIES',`<div id="strategies" class="empty">No strategies saved yet.</div>`)}
+ `;
+}
+function saveStrategy(){let a=JSON.parse(localStorage.strategies||'[]');a.push({name:$('stratname').value||'Untitled strategy',symbol:$('stratsym').value,sl:$('sl').value});localStorage.strategies=JSON.stringify(a);$('strategymsg').innerText='Strategy saved in this browser.';render()}
+function alerts(){
+ return `${header('Alerts','Create local price alerts')}
+ ${panel('CREATE ALERT',`<div class="pagegrid"><div class="field"><label>SYMBOL</label><select id="alertsym">${Object.keys(indices).map(s=>`<option>${s}</option>`)}</select></div><div class="field"><label>CONDITION</label><select id="alertcond"><option>Above</option><option>Below</option></select></div><div class="field"><label>PRICE</label><input id="alertprice" type="number" placeholder="Enter price"></div></div><button class="btn primary" onclick="saveAlert()">SAVE ALERT</button><div id="alertmsg"></div>`)}
+ ${panel('YOUR ALERTS',`<div id="alertlist"></div>`)}
+ `;
+}
+function saveAlert(){let a=JSON.parse(localStorage.alerts||'[]');a.push({s:$('alertsym').value,c:$('alertcond').value,p:$('alertprice').value});localStorage.alerts=JSON.stringify(a);render()}
+function backtest(){
+ return `${header('Backtest','Strategy testing workspace')}
+ <div class="notice">Backtest engine is a demonstration interface. Historical exchange data and realistic execution modelling are not connected.</div>
+ ${panel('BACKTEST SETTINGS',`<div class="pagegrid"><div class="field"><label>STRATEGY</label><select><option>EMA Crossover</option><option>RSI Strategy</option></select></div><div class="field"><label>SYMBOL</label><select>${Object.keys(indices).map(s=>`<option>${s}</option>`)}</select></div><div class="field"><label>CAPITAL</label><input type="number" value="100000"></div></div><button class="btn primary" onclick="alert('Historical data engine is not connected yet.')">RUN BACKTEST</button>`)}
+ `;
+}
+function settings(){
+ return `${header('Settings','Personal trading workspace settings')}
+ ${panel('PAPER ACCOUNT',`<div class="statrow"><span>Virtual starting balance</span><b>${money(funds)}</b></div><div class="statrow"><span>Saved in</span><b>This browser only</b></div><button class="btn danger" onclick="resetAll()">RESET PAPER ACCOUNT</button>`)}
+ ${panel('BROKER CONNECTION',`<div class="notice">Broker API is not connected. Do not paste API keys or passwords into this website or GitHub.</div><div class="field"><label>FUTURE BROKER CONNECTION</label><select disabled><option>Groww API — Not connected</option></select></div>`)}
+ `;
+}
+function render(){
+ if(page==='Paper Simulator'||page==='Option Chain'){$('main').innerHTML=simulator();return}
+ if(page==='Chart'){$('main').innerHTML=chartPage();return}
+ if(['Open Interest','Strike Scanner','Max Pain','Option Greeks','IV Chart','FII / DII','Futures OI'].includes(page)){$('main').innerHTML=analyticsPage();return}
+ if(page==='Portfolio'){$('main').innerHTML=portfolio();return}
+ if(page==='Reports'){$('main').innerHTML=reports();return}
+ if(page==='Strategy Builder'){$('main').innerHTML=strategy();return}
+ if(page==='Alerts'){$('main').innerHTML=alerts();return}
+ if(page==='Backtest'){$('main').innerHTML=backtest();return}
+ if(page==='Settings'){$('main').innerHTML=settings();return}
+ if(['Equity','Mutual Fund','Crypto','AI Tools'].includes(page)){
+  $('main').innerHTML=`${header(page,'Workspace preview')}<div class="notice">${page} section is a UI preview. Live products and data providers are not connected.</div><div class="pagegrid">${['Overview','Watchlist','Market Scanner','Research','Portfolio','Reports'].map(p=>`<div class="tile"><strong>${p}</strong><small>${page} workspace</small></div>`).join('')}</div>`;return;
+ }
+ $('main').innerHTML=dashboard();
+ if(page==='Alerts'){let a=JSON.parse(localStorage.alerts||'[]');$('alertlist').innerHTML=a.map(x=>`<div class="statrow"><span>${x.s} ${x.c} ${x.p}</span><b class="yellowtext">Saved</b></div>`).join('')||'<div class="empty">No alerts saved</div>'}
+}
+function resetAll(){if(!confirm('Reset all paper trades, positions and virtual balance?'))return;funds=1000000;orders=[];positions=[];history=[];save();render()}
+function downloadCSV(){
+ let rows=[['Symbol','Strike','Type','Side','Qty','Entry','Exit','PnL'],...history.map(h=>[h.symbol,h.strike,h.type,h.side,h.qty,h.avg,h.exitPrice,h.pnl])];
+ let csv=rows.map(r=>r.join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='paper-trading-report.csv';a.click();URL.revokeObjectURL(a.href)
+}
+$('clock').innerText='Market status • Demo';
+go('Paper Simulator');
 </script>
 </body>
 </html>
